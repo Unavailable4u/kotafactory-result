@@ -1,0 +1,34 @@
+{
+  "kind": "layered",
+  "title": "Exposure Stage 2 Architecture",
+  "layers": [
+    {
+      "id": "api",
+      "title": "HTTP API",
+      "items": [
+        { "id": "endpoints", "label": "API Endpoints" },
+        { "id": "dashboard", "label": "Dashboard (Static)" }
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Application Logic",
+      "items": [
+        { "id": "state_manager", "label": "State Manager" },
+        { "id": "version_comparator", "label": "Version Comparator (Ecosystem-aware)" },
+        { "id": "policy_engine", "label": "Planning Policy Engine" }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Persistence",
+      "items": [
+        { "id": "data_store", "label": "State Store (includes `ecosystem` field, migration script)" }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "api", "to": "app", "label": "Requests" },
+    { "from": "app", "to": "storage", "label": "CRUD" }
+  ]
+}
