@@ -1,0 +1,34 @@
+{
+  "kind": "layered",
+  "title": "Exposure Service Architecture",
+  "layers": [
+    {
+      "id": "api",
+      "title": "HTTP API",
+      "items": [
+        { "id": "router", "label": "Request Router" },
+        { "id": "handlers", "label": "Endpoint Handlers" }
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Application Logic",
+      "items": [
+        { "id": "state_manager", "label": "State Manager" },
+        { "id": "idempotency_layer", "label": "Idempotency Layer" },
+        { "id": "validator", "label": "Request Validator" }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Persistence",
+      "items": [
+        { "id": "data_store", "label": "Persistent Data Store" }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "api", "to": "app", "label": "HTTP Request" },
+    { "from": "app", "to": "storage", "label": "CRUD" }
+  ]
+}
