@@ -1,0 +1,33 @@
+{
+  "kind": "layered",
+  "title": "Exposure Stage 3 Architecture",
+  "layers": [
+    {
+      "id": "api",
+      "title": "HTTP API",
+      "items": [
+        { "id": "endpoints", "label": "API Endpoints (with requires & as_of)" }
+      ]
+    },
+    {
+      "id": "app",
+      "title": "Application Logic",
+      "items": [
+        { "id": "dependency_engine", "label": "Dependency & Top-Level (`via`) Engine" },
+        { "id": "planning_policy", "label": "Planning Policy Engine (Rules 3 & 4)" },
+        { "id": "time_travel", "label": "Historical State Engine (`as_of`)" }
+      ]
+    },
+    {
+      "id": "storage",
+      "title": "Persistence",
+      "items": [
+        { "id": "data_store", "label": "State Store (`requires` support)" }
+      ]
+    }
+  ],
+  "flows": [
+    { "from": "api", "to": "app", "label": "Requests" },
+    { "from": "app", "to": "storage", "label": "CRUD" }
+  ]
+}

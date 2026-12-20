@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head><title>Exposure Dashboard</title></head>
+<body>
+    <input data-testid="dashboard-token" type="text" placeholder="Token">
+    <button data-testid="dashboard-open">Open</button>
+    <button data-testid="dashboard-refresh">Refresh</button>
+    <div data-testid="dashboard-error" style="display:none;"></div>
+    <div id="summary">
+        <span data-testid="summary-day"></span>
+        <span data-testid="summary-open-exposures"></span>
+        <span data-testid="summary-overdue"></span>
+        <span data-testid="summary-exploited-open"></span>
+        <span data-testid="summary-risk"></span>
+    </div>
+    <select data-testid="exposures-ecosystem">
+        <option value="">All</option>
+        <option value="plain">plain</option>
+        <option value="wren">wren</option>
+        <option value="heron">heron</option>
+        <option value="crane">crane</option>
+    </select>
+    <div data-testid="exposures"></div>
+</body>
+</html>
