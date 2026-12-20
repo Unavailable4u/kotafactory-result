@@ -6,8 +6,8 @@
       "id": "api",
       "title": "HTTP API",
       "items": [
-        { "id": "endpoints", "label": "API Endpoints" },
-        { "id": "dashboard", "label": "Dashboard (Static)" }
+        { "id": "endpoints", "label": "API Endpoints (ecosystem-aware)" },
+        { "id": "dashboard", "label": "Dashboard (Static assets, token-auth)" }
       ]
     },
     {
@@ -15,15 +15,15 @@
       "title": "Application Logic",
       "items": [
         { "id": "state_manager", "label": "State Manager" },
-        { "id": "version_comparator", "label": "Version Comparator (Ecosystem-aware)" },
-        { "id": "policy_engine", "label": "Planning Policy Engine" }
+        { "id": "version_comparator", "label": "Version Comparator (Modularity: Plain, Wren, Heron, Crane)" },
+        { "id": "policy_engine", "label": "Planning Policy Engine (Yank/Freeze idempotency, status check)" }
       ]
     },
     {
       "id": "storage",
       "title": "Persistence",
       "items": [
-        { "id": "data_store", "label": "State Store (includes `ecosystem` field, migration script)" }
+        { "id": "data_store", "label": "State Store (Schema includes `ecosystem`, migration script)" }
       ]
     }
   ],
