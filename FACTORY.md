@@ -168,6 +168,15 @@ Hardware: Lenovo 82XM laptop, AMD Ryzen 7 7730U with Radeon Graphics, 16 logical
 
 Total wall-clock from the dispatch (19:01:43) to the last request (19:32:52): about 31 minutes. The marks were typed by hand after the events, so the proxy log and the commit times are the authority, not `marks.log`. Harness runs after the run: 2 (`all-01` with the stale harness, `all-02` with the corrected one). No seat ran any.
 
+### Later runs (not submitted)
+
+After `final-03` we ran the factory twice more. Neither run claimed a stage, so we kept `final-03` as the submitted run.
+
+- **final-04** (dispatched about 04:55 on 22 Dec): the lead asked the human a question in the room although its mandate forbids it, and waited. The verifier wrote product code itself and ran the organizer check twice (stage 1: 1 of 8 passed). The seats made no commit. The host ended the run at 10:38 after about 5.5 hours with no proxy request since 04:57.
+- **final-05** (dispatched 10:55 on 22 Dec, with one added generic paragraph: no human answers questions, and each seat works only in its own role): the lead no longer asked the human. The builder made 6 commits and the verifier ran the organizer check once (stage 1: 1 of 8 passed, no claim) before later commits. At 11:09 the lead and builder models returned empty replies with no tool call, and the room stalled; the last proxy request was at 11:09:47 and the host ended the run at about 11:48. The final state of this run was not scored.
+
+The empty-reply stall was seen in `final-01`, `final-03` and `final-05` and is the main open reliability fault of the free-tier model pool.
+
 ## 9. What it cost us in design
 
 | Decision | What we chose | What we gave up or avoided | Why | Source |
